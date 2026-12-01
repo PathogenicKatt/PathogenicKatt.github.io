@@ -45,23 +45,27 @@ On login, the user is placed in a home directory containing a single subdirector
 ### Reconnaissance
 Log in as `bandit3` using the password recovered in the previous level, then move into the challenge directory:
 
-```bash
-ssh bandit3@bandit.labs.overthewire.org -p 2220
-cd inhere
-ls
-```
+![bandit-03 recon](/assets/img/bandit-03-recon.png){: .writeup-image}
 
 Default `ls` output is empty, suggesting an empty directory.
 
 ### Identification
-An "empty" directory that is the target of a challenge is a strong hint that the relevant entries are hidden. In Unix, filenames starting with `.` are excluded from `ls` output unless explicitly requested.
+In Unix, filenames starting with `.` which are hidden are excluded from `ls` output unless explicitly requested.
+But before doing, the following command could be used, to see which option allows us to see hidden file: <br>
+![bandit-03 help command](/assets/img/bandit-03-helpCommand.png){: .writeup-image} <br>
+```bash
+ls --help
+```
+By scrolling further down, an option matching the goal is found: <br>
+
+![bandit-03 help command](/assets/img/bandit-03-helpComand1.png){: .writeup-image} 
 
 
-### Flags Captured
+### Password 
+
+![bandit-03 password](/assets/img/bandit-03-passwd.png){: .writeup-image} 
 
 
-## Remediation
-Not applicable.
 
 ## Conclusion
-Level 3 introduces a convention that appears everywhere in real systems: dotfiles. The most important takeaway is that hidden does not mean secure, a file beginning with `.` is simply excluded from a default listing, not protected from access. Anyone auditing a Linux system, whether defensively or during an engagement, should make `ls -la` a routine first step. The next level builds on this by shifting from visibility to content, requiring the player to distinguish human-readable files from binary data.
+Level 3 introduces a convention that appears everywhere in real systems: dotfiles. The most important takeaway is that hidden does not mean secure, a file beginning with `.` is simply excluded from a default listing, not protected from access.
