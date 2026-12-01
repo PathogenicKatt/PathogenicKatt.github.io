@@ -84,18 +84,16 @@ Two distinct hazards are present in this single filename:
 2. **Leading double dash** even if the spaces were handled, the shell
    would still see `--spaces` as a long option.
 
-Both problems must be addressed at once.
 
 ### Extraction
-The solution is to pass the entire filename as a single, unambiguous
-argument. There are three standard ways:
 
 **Option 1 Backslash escaping:**
-![bandit-02 passwd](/assets/img/bandit-02-passwd.png){: .writeup-image}
-
 
 Each space is escaped with `\`, and the `./` prefix removes the leading-
-dash ambiguity.
+dash ambiguity. Like as follows:<br>
+
+![bandit-02 passwd](/assets/img/bandit-02-passwd.png){: .writeup-image}
+
 
 **Option 2 - Double quotes:**
 
@@ -112,20 +110,11 @@ still handles the leading dash.
 cat './--spaces in this filename--'
 ```
 
-Equivalent to double quotes here. Prefer single quotes when the
-filename contains characters that the shell would otherwise expand
-(`$`, backticks, etc.).
+Equivalent to double quotes here. 
 
 All three produce the same output:
 
 That string is the password for **Bandit3**.
-
-> The password is redacted in accordance with OverTheWire's published
-> rules, which prohibit posting spoilers.
-
-## Remediation
-Not applicable.
-
 
 ## Conclusion
 Level 2 shows that the shell is a text-driven system, and any character
